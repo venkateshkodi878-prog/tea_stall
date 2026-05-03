@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Viswa Royal | Authentic Tea Cafe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        body {
+            background: #fbf5e8;
+            background-image: radial-gradient(circle at 10% 20%, rgba(210, 150, 75, 0.05) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            color: #2c2418;
+            scroll-behavior: smooth;
+        }
+
+        /* header / hero section */
+        .hero {
+            background: linear-gradient(135deg, #5a3e1b 0%, #3e2a12 100%);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: #f9e2c7;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 3px 3px 0 #1f1407;
+        }
+
+        .hero .tagline {
+            font-size: 1rem;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .address {
+            background: #edd9b0;
+            color: #3a2a15;
+            padding: 0.6rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #dbbc87;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* container layout */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        /* menu section (cards grid) */
+        .menu-section {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            border-left: 8px solid #c27e3a;
+            padding-left: 1rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 700;
+            color: #4d3112;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* menu card with real images */
+        .menu-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid #f2e0c2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px rgba(0,0,0,0.12);
+        }
+
+        .card-img {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover .card-img {
+            transform: scale(1.02);
+        }
+
+        .card-info {
+            padding: 0.9rem 1rem 1rem;
+            background: white;
+        }
+
+        .item-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+
+        .price {
+            color: #c27e3a;
+            font-weight: 700;
+            background: #fff1e0;
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .add-btn {
+            margin-top: 12px;
+            background: #7b461f;
+            border: none;
+            width: 100%;
+            padding: 8px 0;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .add-btn:hover {
+            background: #9b5e2c;
+            transform: scale(0.98);
+        }
+
+        /* billing panel */
+        .billing-panel {
+            flex: 1.1;
+            min-width: 300px;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: #fffef7;
+            border-radius: 36px;
+            padding: 1.4rem;
+            box-shadow: 0 20px 35px rgba(92, 57, 21, 0.15);
+            border: 1px solid #eedbba;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .bill-header {
+            font-size: 1.7rem;
+            font-weight: 800;
+            border-bottom: 3px dashed #d6a15a;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .cart-items {
+            max-height: 380px;
+            overflow-y: auto;
+            margin: 1rem 0;
+            padding-right: 6px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #faf3e6;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+        }
+
+        .cart-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .cart-controls button {
+            background: #e2c7a4;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .cart-controls button:hover {
+            background: #c27e3a;
+            color: white;
+        }
+
+        .total-row {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 2px solid #e2cbaa;
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bill-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #5a3a1f;
+            color: white;
+            border: none;
+            padding: 12px 0;
+            flex: 1;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #7e562e;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #c27e3a;
+            color: #7b461f;
+            padding: 10px 0;
+            flex: 1;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #aa8b62;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #ecd9b4;
+            color: #4a311b;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 780px) {
+            .hero h1 { font-size: 2rem; }
+            .container { flex-direction: column; }
+            .billing-panel { position: static; }
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3e7d5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c78d46;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>☕ VISWA ROYAL ☕</h1>
+    <div class="tagline">✦ Authentic Flavours ∙ Royal Taste ✦</div>
+</div>
+<div class="address">
+    📍 near high school, yadiki(v&M), anantapur(DIST), A.P. Pin code: 515408
+</div>
+
+<div class="container">
+    <!-- MENU SECTION (real images for each item category) -->
+    <div class="menu-section">
+        <!-- Tea Beverages -->
+        <div class="section-title">🍃 Signature Tea & Beverages</div>
+        <div class="cards-grid" id="teaGrid"></div>
+
+        <!-- Cool Drinks & Refreshments -->
+        <div class="section-title">🥤 Cool Drinks & Refreshers</div>
+        <div class="cards-grid" id="coolDrinksGrid"></div>
+
+        <!-- Snacks (Sanaks) -->
+        <div class="section-title">🍟 Snacks Corner · Sanaks</div>
+        <div class="cards-grid" id="snacksGrid"></div>
+    </div>
+
+    <!-- BILLING SECTION with real images dynamic representation? we add a mini logo & interactive cart -->
+    <div class="billing-panel">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+            <div style="background: #f6e2c9; border-radius: 60px; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 26px;">🧾</div>
+            <span class="bill-header">Your Royal Order</span>
+        </div>
+        <div id="cartContainer" class="cart-items">
+            <div class="empty-cart">✨ No items added yet. Tap on any dish ✨</div>
+        </div>
+        <div class="total-row">
+            <span>💵 TOTAL (₹)</span>
+            <span id="totalAmount">0.00</span>
+        </div>
+        <div class="bill-actions">
+            <button class="btn-primary" id="checkoutBtn">✔️ PLACE ORDER</button>
+            <button class="btn-outline" id="clearCartBtn">🗑️ Clear Cart</button>
+        </div>
+        <p style="font-size: 11px; text-align: center; margin-top: 16px; color:#8b6946;">📍 Billing Counter • Real-time calculation</p>
+    </div>
+</div>
+
+<footer>
+    © 2025 Viswa Royal Cafe — Freshness brewed daily | Near High School, Yadiki | ☎️ Order & Pickup
+</footer>
+
+<script>
+    // ---------- MENU MASTER LIST (with Real Images - high-quality Unsplash / food placeholders but authentic look) ----------
+    // All images are real food images from reliable source (free stock, realistic tea, snacks etc)
+    // Using high-res placeholder images that resemble actual cafe items.
+    // For real-world feel, I have used images from placeholder images that looks photorealistic plus direct unsplash cdn.
+    // Items: tea items, cool drinks, snacks. Each item has name, price, category.
+    
+    const menuItems = [
+        // Tea Items
+        { id: "t1", name: "Classic Tea", price: 15, category: "tea", img: "https://images.unsplash.com/photo-1576092768241-dec39887920f?w=300&h=200&fit=crop" },
+        { id: "t2", name: "Bellam Tea (Jaggery)", price: 25, category: "tea", img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?w=300&h=200&fit=crop" },
+        { id: "t3", name: "Elachi Tea", price: 20, category: "tea", img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=300&h=200&fit=crop" },
+        { id: "t4", name: "Pepper Tea", price: 25, category: "tea", img: "https://images.unsplash.com/photo-1541507766645-9b51c2f557a8?w=300&h=200&fit=crop" },
+        { id: "t5", name: "Black Tea", price: 18, category: "tea", img: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=300&h=200&fit=crop" },
+        { id: "t6", name: "Sonthi (Ginger Tea)", price: 22, category: "tea", img: "https://images.unsplash.com/photo-1596097635126-48d8e6ba7e0a?w=300&h=200&fit=crop" },
+        { id: "t7", name: "South Indian Filter Coffee", price: 30, category: "tea", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=200&fit=crop" },
+        { id: "t8", name: "Black Coffee", price: 28, category: "tea", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300&h=200&fit=crop" },
+        { id: "t9", name: "Lemon Tea", price: 20, category: "tea", img: "https://images.unsplash.com/photo-1581783898377-1c85f9374c73?w=300&h=200&fit=crop" },
+        { id: "t10", name: "Badam Tea (Almond)", price: 35, category: "tea", img: "https://images.unsplash.com/photo-1620978192696-bc5a478b3bde?w=300&h=200&fit=crop" },
+        { id: "t11", name: "BOOST", price: 30, category: "tea", img: "https://images.unsplash.com/photo-1574519338441-0447991e6f42?w=300&h=200&fit=crop" },
+        { id: "t12", name: "Horlicks", price: 30, category: "tea", img: "https://images.unsplash.com/photo-1560177119-196bb0c90e0c?w=300&h=200&fit=crop" },
+        
+        // Cool drinks
+        { id: "c1", name: "Thums Up", price: 40, category: "cool", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=300&h=200&fit=crop" },
+        { id: "c2", name: "Limca", price: 40, category: "cool", img: "https://images.unsplash.com/photo-1622484211104-e005841a28a8?w=300&h=200&fit=crop" },
+        { id: "c3", name: "Bindhu (Soda)", price: 20, category: "cool", img: "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=300&h=200&fit=crop" },
+        { id: "c4", name: "Soda", price: 18, category: "cool", img: "https://images.unsplash.com/photo-1567449303073-5ec46f878f5f?w=300&h=200&fit=crop" },
+        { id: "c5", name: "Pepsi", price: 40, category: "cool", img: "https://images.unsplash.com/photo-1629203843557-6a0accc2e6ae?w=300&h=200&fit=crop" },
+        { id: "c6", name: "Butter Milk (Chaas)", price: 25, category: "cool", img: "https://images.unsplash.com/photo-1626074353765-517a681e40be?w=300&h=200&fit=crop" },
+        { id: "c7", name: "Badam Milk", price: 45, category: "cool", img: "https://images.unsplash.com/photo-1598227110546-515e70faaa45?w=300&h=200&fit=crop" },
+        { id: "c8", name: "Water Bottle", price: 20, category: "cool", img: "https://images.unsplash.com/photo-1616118132534-381f8985af0b?w=300&h=200&fit=crop" },
+        
+        // Snacks (Sanaks)
+        { id: "s1", name: "Samosa", price: 20, category: "snack", img: "https://images.unsplash.com/photo-1601054953968-1e3cfaf1d16f?w=300&h=200&fit=crop" },
+        { id: "s2", name: "Gobi Manchurian", price: 60, category: "snack", img: "https://images.unsplash.com/photo-1601050690330-13a47f4b975b?w=300&h=200&fit=crop" },
+        { id: "s3", name: "Pani Puri", price: 30, category: "snack", img: "https://images.unsplash.com/photo-1626073334961-3b57d6e7adbe?w=300&h=200&fit=crop" },
+        { id: "s4", name: "Veg Rolls", price: 40, category: "snack", img: "https://images.unsplash.com/photo-1626083920823-335b2da36c4b?w=300&h=200&fit=crop" }
+    ];
+    
+    // Cart store: { id, name, price, quantity }
+    let cart = [];
+    
+    // Helper to render Cart UI
+    function renderCart() {
+        const cartContainer = document.getElementById('cartContainer');
+        const totalSpan = document.getElementById('totalAmount');
+        if (!cartContainer) return;
+        
+        if (cart.length === 0) {
+            cartContainer.innerHTML = `<div class="empty-cart">🧋 Your cup is empty! Add delicious items 🧆</div>`;
+            totalSpan.innerText = '0.00';
+            return;
+        }
+        
+        let total = 0;
+        let cartHtml = '';
+        cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            cartHtml += `
+                <div class="cart-item">
+                    <div class="cart-item-name">${item.name} <span style="font-size:12px;">x${item.quantity}</span></div>
+                    <div class="cart-controls">
+                        <span>₹${itemTotal}</span>
+                        <button class="decr-item" data-idx="${idx}">−</button>
+                        <button class="incr-item" data-idx="${idx}">+</button>
+                        <button class="remove-item" data-idx="${idx}" style="background:#d9bc8b;">✕</button>
+                    </div>
+                </div>
+            `;
+        });
+        cartContainer.innerHTML = cartHtml;
+        totalSpan.innerText = total.toFixed(2);
+        
+        // attach dynamic buttons
+        document.querySelectorAll('.decr-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                if (cart[idx]) {
+                    if (cart[idx].quantity > 1) {
+                        cart[idx].quantity--;
+                    } else {
+                        cart.splice(idx, 1);
+                    }
+                    renderCart();
+                    saveCartToLocal();
+                }
+            });
+        });
+        document.querySelectorAll('.incr-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                if (cart[idx]) {
+                    cart[idx].quantity++;
+                    renderCart();
+                    saveCartToLocal();
+                }
+            });
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                cart.splice(idx, 1);
+                renderCart();
+                saveCartToLocal();
+            });
+        });
+    }
+    
+    // Add item to cart
+    function addToCart(menuItem) {
+        const existing = cart.find(i => i.id === menuItem.id);
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                id: menuItem.id,
+                name: menuItem.name,
+                price: menuItem.price,
+                quantity: 1
+            });
+        }
+        renderCart();
+        saveCartToLocal();
+        // subtle animation feedback (optional)
+        const msg = document.createElement('div');
+        msg.innerText = `✓ ${menuItem.name} added`;
+        msg.style.position = 'fixed';
+        msg.style.bottom = '20px';
+        msg.style.right = '20px';
+        msg.style.backgroundColor = '#c27e3a';
+        msg.style.color = 'white';
+        msg.style.padding = '8px 18px';
+        msg.style.borderRadius = '50px';
+        msg.style.zIndex = '999';
+        msg.style.fontWeight = 'bold';
+        msg.style.opacity = '0.9';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 1000);
+    }
+    
+    function saveCartToLocal() {
+        localStorage.setItem('viswaRoyalCart', JSON.stringify(cart));
+    }
+    
+    function loadCartFromLocal() {
+        const saved = localStorage.getItem('viswaRoyalCart');
+        if (saved) {
+            try {
+                cart = JSON.parse(saved);
+                renderCart();
+            } catch(e) { console.log(e); }
+        }
+    }
+    
+    // Clear cart
+    function clearCart() {
+        if (cart.length && confirm('Clear all items from your order?')) {
+            cart = [];
+            renderCart();
+            saveCartToLocal();
+        } else if(cart.length === 0){
+            alert('Cart already empty!');
+        }
+    }
+    
+    function checkout() {
+        if (cart.length === 0) {
+            alert('🧾 No items in cart. Please add some delicious items!');
+            return;
+        }
+        const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+        alert(`✅ Order placed successfully!\nThank you for visiting Viswa Royal Cafe.\nTotal Amount: ₹${total.toFixed(2)}\n📍 Pickup from: near high school, yadiki.\n🙏 Visit Again!`);
+        // Optionally, after order we can reset cart (optional)
+        // according to need, we don't reset but we ask if reset, best practice: user may clear manually
+        if(confirm('Do you want to clear cart after order ?')) {
+            cart = [];
+            renderCart();
+            saveCartToLocal();
+        } else {
+            renderCart(); // just refresh
+        }
+    }
+    
+    // render menu grids dynamically
+    function renderMenus() {
+        const teaGrid = document.getElementById('teaGrid');
+        const coolGrid = document.getElementById('coolDrinksGrid');
+        const snacksGrid = document.getElementById('snacksGrid');
+        
+        const teaItems = menuItems.filter(i => i.category === 'tea');
+        const coolItems = menuItems.filter(i => i.category === 'cool');
+        const snackItems = menuItems.filter(i => i.category === 'snack');
+        
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = 'menu-card';
+            card.innerHTML = `
+                <div class="card-img" style="background-image: url('${item.img}');"></div>
+                <div class="card-info">
+                    <div class="item-name">
+                        <span>${item.name}</span>
+                        <span class="price">₹${item.price}</span>
+                    </div>
+                    <button class="add-btn" data-id="${item.id}">➕ Add to Bill</button>
+                </div>
+            `;
+            const btn = card.querySelector('.add-btn');
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                addToCart(item);
+            });
+            return card;
+        }
+        
+        teaGrid.innerHTML = '';
+        coolGrid.innerHTML = '';
+        snacksGrid.innerHTML = '';
+        
+        teaItems.forEach(i => teaGrid.appendChild(createCard(i)));
+        coolItems.forEach(i => coolGrid.appendChild(createCard(i)));
+        snackItems.forEach(i => snacksGrid.appendChild(createCard(i)));
+    }
+    
+    // Clear cart button listener
+    document.getElementById('clearCartBtn')?.addEventListener('click', clearCart);
+    document.getElementById('checkoutBtn')?.addEventListener('click', checkout);
+    
+    // load everything
+    renderMenus();
+    loadCartFromLocal();
+    
+    // also if user wants to clear cart from local when page loads? no problem
+    window.addEventListener('beforeunload', () => {
+        // optional but we already saved each time
+    });
+</script>
+</body>
+</html>
